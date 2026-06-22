@@ -1,0 +1,75 @@
+=====================================
+ AI HONEYPOT PROJECT — DAY 3 SUMMARY
+ Date: 06-June-2026
+=====================================
+
+✅ WHAT YOU ACCOMPLISHED TODAY
+--------------------------------
+
+1. Found Real Dataset
+   - Used Cowrie Honeypot Logs from GitHub
+   - Dataset: github.com/istec-iuc/cowrie-logs
+   - Contains real attacker commands from a live honeypot
+   - Stored in ml_models/data/cowrie_logs(.json)/
+
+2. Built Hybrid Command Classifier
+   - Rule-based layer: matches known attack keywords
+   - ML layer: Logistic Regression with TF-IDF (char n-grams)
+   - Outputs label + confidence score + source (rule/ml)
+   - Saved to ml_models/command_classifier.pkl
+
+3. Final Classifier Labels
+   - recon           → whoami, uname, cat /etc/passwd
+   - brute_force     → hydra, medusa, chpasswd
+   - lateral_movement→ ssh, ping, nmap, telnet
+   - exfiltration    → wget, curl, base64
+   - persistence     → crontab, useradd, authorized_keys
+
+4. Sanity Check Passed ✅
+   - whoami          → recon
+   - wget evil.com   → exfiltration
+   - crontab -e      → persistence
+   - ssh root@...    → lateral_movement
+   - hydra ...       → brute_force
+
+
+🐛 PROBLEMS FACED & HOW YOU SOLVED THEM
+-----------------------------------------
+
+1. Model Overfitting (1.00 accuracy)
+   - Problem: Model kept getting perfect scores — clear overfitting
+   - Root cause: Labels came from same keyword rules used in training
+   - Fix: Switched to hybrid approach (rules primary, ML for confidence)
+   - Lesson: With small datasets, hybrid rule+ML is industry standard
+
+2. Too Few Samples Per Class
+   - Problem: lateral_movement had 2 samples, persistence had 1
+   - Fix: Removed stratify from train_test_split to avoid crash
+   - Note: LSTM on Day 4 will handle sequence patterns better
+
+3. Wrong Predictions
+   - Problem: wget → persistence, ssh → persistence (incorrect)
+   - Fix: Reordered label priority — specific categories checked first
+   - Result: All sanity check predictions now correct
+
+4. Train/Test Split Error
+   - Problem: ValueError — least populated class has only 1 member
+   - Fix: Removed stratify=df["label"] from train_test_split
+
+
+💡 KEY LEARNINGS TODAY
+------------------------
+- Rule-based + ML hybrid is how real tools (Splunk, CrowdStrike) work
+- Low confidence scores (26-68%) are honest — model knows it's uncertain
+- Data quality matters more than model complexity
+- Random Forest was replaced by Logistic Regression — better for small text data
+
+
+📅 WHAT'S COMING ON DAY 4
+---------------------------
+- Build LSTM sequence model (deep learning)
+- Detect multi-step attack patterns over time
+- Input: sequence of command labels per session
+- Output: attack pattern detected (e.g. recon → lateral → exfiltration)
+
+=====================================

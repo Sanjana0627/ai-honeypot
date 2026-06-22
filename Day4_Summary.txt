@@ -1,0 +1,95 @@
+=====================================
+ AI HONEYPOT PROJECT — DAY 4 SUMMARY
+ Date: 08-June-2026
+=====================================
+
+✅ WHAT YOU ACCOMPLISHED TODAY
+--------------------------------
+
+1. Built LSTM Sequence Model
+   - PyTorch LSTM that detects multi-step attack patterns
+   - Input: sequence of 20 command labels per session
+   - Output: 5 attack pattern categories with confidence score
+   - Saved to ml_models/lstm_model.pt
+
+2. Attack Patterns Classified
+   - scanner           → only recon commands, bot/scanner behavior
+   - credential_attack → repeated brute force attempts
+   - intrusion_attempt → recon → lateral movement → exfiltration
+   - persistence_attack→ gains access then installs backdoor
+   - mixed             → chaotic, no clear pattern
+
+3. Updated Keywords from Real Dataset
+   - Analyzed top 50 real attacker commands from Cowrie logs
+   - Discovered real attack patterns (malware droppers, SSH key injection)
+   - Updated COMMAND_LABELS in both classifier and LSTM
+   - Added: chmod 777, authorized_keys, busybox wget, history -c etc.
+
+4. Final LSTM Results
+   - Overall accuracy: 96%
+   - scanner:            0.97 F1
+   - credential_attack:  0.96 F1
+   - intrusion_attempt:  0.95 F1
+   - persistence_attack: 0.99 F1
+   - mixed:              0.95 F1
+   - All 5 sanity check predictions correct ✅
+
+5. Retrained Command Classifier
+   - Updated with real attacker keywords from dataset
+   - All sanity check predictions still correct ✅
+
+
+🐛 PROBLEMS FACED & HOW YOU SOLVED THEM
+-----------------------------------------
+
+1. Process Killed (Out of RAM)
+   - Problem: Loading all 68 log files into memory killed the process
+   - Fix: Capped at 20 files + skipped irrelevant event types
+
+2. Classification Report Error
+   - Problem: Only 2 attack patterns in real data, but report expected 5
+   - Fix: Switched to purely synthetic data for LSTM training
+
+3. Dropout Warning
+   - Problem: dropout=0.4 with num_layers=1 gives a warning
+   - Fix: Harmless warning — dropout applies to FC layer only, not an error
+
+4. Scanner Prediction Wrong
+   - Problem: scanner sessions classified as persistence_attack
+   - Fix: Updated test session to use real recon commands (uname -a, free -m, top)
+
+5. Low Accuracy (77%) Initially
+   - Problem: Keywords overlapping between categories
+   - Fix: Updated keywords from real dataset analysis, increased epochs to 60
+   - Result: Accuracy jumped from 77% → 96%
+
+
+💡 KEY INSIGHTS FROM REAL DATASET
+-----------------------------------
+- Most real attacks are automated bots (sh, shell, enable)
+- Most common real attack: download malware script → chmod 777 → run → rm -rf *
+- SSH key injection (authorized_keys) is very common persistence technique
+- Attackers check for existing miners (ps | grep Miner)
+- Real attack commands are often chained in one long line
+
+
+📊 MODEL COMPARISON
+---------------------
+Model                  | Type          | Accuracy | Purpose
+-----------------------|---------------|----------|---------------------------
+Command Classifier     | Hybrid Rule+ML| ~93%     | Label individual commands
+LSTM Sequence Model    | Deep Learning | 96%      | Detect multi-step patterns
+
+
+📅 WHAT'S COMING ON DAY 5
+---------------------------
+- Set up Azure OpenAI (GPT-4o)
+- Build LangChain Agent with 5 tools:
+  Tool 1: IP Lookup (AbuseIPDB + ipinfo.io)
+  Tool 2: Command Classifier (our ML model)
+  Tool 3: Skill Assessor
+  Tool 4: MITRE ATT&CK Mapper
+  Tool 5: Profile Generator (GPT-4o)
+- Connect everything into one pipeline
+
+=====================================

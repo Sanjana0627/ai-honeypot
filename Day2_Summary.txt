@@ -1,0 +1,63 @@
+=====================================
+ AI HONEYPOT PROJECT — DAY 2 SUMMARY
+ Date: 05-June-2026
+=====================================
+
+✅ WHAT YOU ACCOMPLISHED TODAY
+--------------------------------
+
+1. Set up .env file
+   - Added Event Hubs connection string
+   - Added Cosmos DB endpoint and key
+
+2. Created Log Forwarder Script
+   - Python script watches Cowrie JSON log file
+   - Every new attack log instantly sent to Azure Event Hubs
+
+3. Installed Dependencies on VM
+   - Installed azure-eventhub and python-dotenv on Azure VM
+
+4. Copied Files to VM
+   - Used scp to copy .env and log_forwarder.py to the VM
+
+5. Opened Port 2222 on Azure
+   - Added inbound port rule in Azure Network Settings
+
+6. Tested Full Pipeline ✅
+   - SSH'd into fake Cowrie shell as a fake attacker
+   - Ran commands like whoami, ls, cat /etc/passwd
+   - Log forwarder picked them up and sent to Azure Event Hubs
+   - Saw "Sent to Event Hubs" confirmed in terminal
+
+
+🐛 PROBLEMS FACED & HOW YOU SOLVED THEM
+-----------------------------------------
+
+1. Log Forwarder Looking at Wrong Path
+   - Problem: Script was looking for logs in local WSL instead of Azure VM
+   - Fix: Updated path to /home/azureuser/cowrie/var/log/cowrie/cowrie.json
+
+2. Cowrie Not Accessible from Outside
+   - Problem: SSH to port 2222 was timing out
+   - Fix: Added inbound port rule for port 2222 in Azure Network Settings
+
+3. Virtual Environment Not Activating on VM
+   - Problem: cowrie-env/bin/activate not found
+   - Fix: Used full path source cowrie/cowrie-env/bin/activate
+
+4. Accidentally Running Commands Inside Cowrie Shell
+   - Problem: Ran VM commands inside the fake attacker shell
+   - Fix: Opened a new terminal and SSH'd back into real VM
+
+5. Regenerated Event Hubs Key
+   - Problem: Accidentally shared connection string publicly in chat
+   - Fix: Immediately regenerated the key in Azure portal
+
+
+📅 WHAT'S COMING ON DAY 3
+---------------------------
+- Download command dataset for training
+- Build & train Command Classifier ML model
+- Categories: Recon, Brute Force, Lateral Movement, Exfiltration, Persistence
+
+=====================================

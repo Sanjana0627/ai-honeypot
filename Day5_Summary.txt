@@ -1,0 +1,72 @@
+=====================================
+ AI HONEYPOT PROJECT — DAY 5 SUMMARY
+ Date: 09-June-2026
+=====================================
+
+✅ WHAT YOU ACCOMPLISHED TODAY
+--------------------------------
+
+1. Built All 5 Agent Tools
+   - Tool 1: ip_lookup.py      → IP geolocation + reputation
+   - Tool 2: command_classifier.py → ML-based command labeling
+   - Tool 3: skill_assessor.py → Attacker skill + risk scoring
+   - Tool 4: mitre_mapper.py   → MITRE ATT&CK technique mapping
+   - Tool 5: profile_generator.py → GPT-4o profile generation
+
+2. Built Main Agent (agent.py)
+   - Orchestrates all 5 tools in sequence
+   - Takes raw session data as input
+   - Outputs complete attacker profile card
+
+3. Set Up Azure AI Foundry
+   - Created Azure AI Foundry resource
+   - Deployed GPT-4o model
+   - Connected to agent via OpenAI client
+
+4. Full Agent Test Passed ✅
+   - IP: 185.220.101.47 → Germany, AS60729
+   - Skill Level: APT-level
+   - Risk Score: 10.0/10 CRITICAL
+   - 10 MITRE ATT&CK techniques detected
+   - AI Summary generated successfully
+
+
+🐛 PROBLEMS FACED & HOW YOU SOLVED THEM
+-----------------------------------------
+
+1. ModuleNotFoundError: agent.tools
+   - Problem: Python couldn't find agent as a package
+   - Fix: Added __init__.py to agent/ and agent/tools/
+   - Also: Run with python -m agent.agent instead of python agent/agent.py
+
+2. API Version Not Supported
+   - Problem: Standard AzureOpenAI client didn't work with Foundry
+   - Fix: Switched to OpenAI client with Foundry base_url
+   - Endpoint format: https://resource.services.ai.azure.com/openai/v1
+
+3. Wrong Client Library
+   - Problem: Tried azure-ai-inference library — wrong format
+   - Fix: Used standard openai library with custom base_url
+
+
+📊 FULL AGENT OUTPUT
+----------------------
+IP Address   : 185.220.101.47
+Country      : Germany
+ISP          : AS60729 Stiftung Erneuerbare Freiheit
+Skill Level  : APT-level
+Risk Score   : 10.0/10 CRITICAL
+Commands     : recon:4, lateral:1, exfil:4, persistence:4
+MITRE        : T1595, T1592, T1059, T1021, T1083,
+               T1105, T1070, T1053, T1098, T1041
+AI Summary   : APT-level attacker, espionage/data theft motivation
+
+
+📅 WHAT'S COMING ON DAY 6
+---------------------------
+- Build FastAPI backend
+- Connect agent to REST API
+- Routes: /sessions, /profiles
+- Connect to Azure Cosmos DB
+
+=====================================
