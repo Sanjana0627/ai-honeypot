@@ -314,23 +314,3 @@ The honeypot VM is isolated in its own Azure resource group and should never be 
 
 ---
 
-## 📅 Day-by-Day Progress
-
-| Day | Task | Status |
-|---|---|---|
-| Day 1 | Azure setup + Cowrie installation | ✅ Done |
-| Day 2 | Log forwarder + Event Hubs pipeline | ✅ Done |
-| Day 3 | Command classifier ML model | ✅ Done |
-| Day 4 | LSTM sequence model | 🔄 In Progress |
-| Day 5 | LangChain agent + all tools | ⏳ Planned |
-| Day 6 | FastAPI backend | ⏳ Planned |
-| Day 7 | React dashboard | ⏳ Planned |
-| Day 8 | Azure deployment | ⏳ Planned |
-| Day 9 | Testing + demo simulation | ⏳ Planned |
-| Day 10 | Final polish + GitHub cleanup | ⏳ Planned |
-
----
-
-## 👩‍💻 Author
-
-Built as a portfolio project combining AI, Cybersecurity, and Azure Cloud.
